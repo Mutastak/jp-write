@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1015" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Персональний тренажер письма японської кани та канджі з перевіркою порядку рисок і SRS" />
+  <title>JP Write — Тренажер письма</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view view--active" aria-label="Головна">
+      <header class="top-header">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="" class="brand__icon" width="36" height="36" />
+          <div>
+            <h1 class="brand__title">JP Write</h1>
+            <p class="brand__subtitle">Тренажер письма</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sync-pill" class="sync-pill" type="button" title="Синхронізувати з GitHub">
+            <span class="sync-pill__dot" aria-hidden="true"></span>
+            <span id="sync-pill-text" class="sync-pill__text">Локально</span>
+          </button>
+          <button id="btn-settings" class="icon-btn" type="button" aria-label="Налаштування" title="Налаштування">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Quick Stats Bar -->
+      <div class="stats-bar" aria-label="Швидка статистика">
+        <div class="stat-chip">
+          <span id="stat-learned" class="stat-chip__value">0</span>
+          <span class="stat-chip__label">Вивчено</span>
+        </div>
+        <div class="stat-chip stat-chip--accent">
+          <span id="stat-due" class="stat-chip__value">0</span>
+          <span class="stat-chip__label">На сьогодні</span>
+        </div>
+        <div class="stat-chip stat-chip--warn">
+          <span id="stat-weak" class="stat-chip__value">0</span>
+          <span class="stat-chip__label">Слабких</span>
+        </div>
+      </div>
+
+      <!-- Mode Cards -->
+      <main class="mode-grid" id="mode-grid">
+        <button class="mode-card mode-card--primary" type="button" data-mode="weak_due">
+          <div class="mode-card__top">
+            <span class="mode-card__badge mode-card__badge--primary">SRS Мікс</span>
+            <span id="badge-weak-due" class="mode-card__count">0 на сьогодні</span>
+          </div>
+          <h2 class="mode-card__title">Мікс слабких / На сьогодні</h2>
+          <p class="mode-card__desc">Пріоритетні повторення та знаки, де були помилки</p>
+        </button>
+
+        <button class="mode-card" type="button" data-mode="kanji">
+          <div class="mode-card__top">
+            <span class="mode-card__glyph" lang="ja">漢</span>
+            <span id="badge-kanji" class="mode-card__count">0 / 7</span>
+          </div>
+          <h2 class="mode-card__title">Канджі з уроків</h2>
+          <p class="mode-card__desc" id="desc-kanji">Вивчені знаки зі значенням і прикладами</p>
+        </button>
+
+        <button class="mode-card" type="button" data-mode="hiragana">
+          <div class="mode-card__top">
+            <span class="mode-card__glyph" lang="ja">あ</span>
+            <span id="badge-hiragana" class="mode-card__count">46 знаків</span>
+          </div>
+          <h2 class="mode-card__title">Хірагана (46)</h2>
+          <p class="mode-card__desc" id="desc-hiragana">Базова силабічна абетка</p>
+        </button>
+
+        <button class="mode-card" type="button" data-mode="katakana">
+          <div class="mode-card__top">
+            <span class="mode-card__glyph" lang="ja">ア</span>
+            <span id="badge-katakana" class="mode-card__count">46 знаків</span>
+          </div>
+          <h2 class="mode-card__title">Катакана (46)</h2>
+          <p class="mode-card__desc" id="desc-katakana">Слова іншомовного походження</p>
+        </button>
+      </main>
+
+      <footer class="home-footer">
+        <p id="deck-meta-text" class="home-footer__text">Завантаження колоди…</p>
+      </footer>
+    </section>
+
+    <!-- ==================== PRACTICE VIEW ==================== -->
+    <section id="view-practice" class="view" aria-label="Тренування" hidden>
+      <header class="practice-header">
+        <button id="btn-back" class="icon-btn" type="button" aria-label="Назад на головну" title="Назад">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="stage-badge" class="stage-badge">Повторення SRS</span>
+            <span id="practice-progress-text" class="progress-count">1 / 15</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="practice-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Prompt Card -->
+      <div id="prompt-card" class="prompt-card">
+        <div class="prompt-card__main">
+          <div class="prompt-card__text">
+            <span id="prompt-kicker" class="prompt-kicker">Хірагана</span>
+            <div class="prompt-primary-row">
+              <h2 id="prompt-primary" class="prompt-primary">—</h2>
+              <button id="btn-toggle-reading" class="reading-pill" type="button" hidden title="Показати або сховати читання">
+                <span id="prompt-reading" lang="ja"></span>
+              </button>
+            </div>
+          </div>
+          <button id="btn-prompt-audio" class="audio-btn" type="button" aria-label="Озвучити" title="Озвучити">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="prompt-example-row" class="prompt-example" hidden>
+          <p id="prompt-example-jp" class="prompt-example__jp" lang="ja"></p>
+          <p id="prompt-example-ua" class="prompt-example__ua"></p>
+        </div>
+
+        <div id="prompt-mnemonic-row" class="prompt-mnemonic" hidden>
+          <span class="prompt-mnemonic__icon" aria-hidden="true">💡</span>
+          <p id="prompt-mnemonic-text" class="prompt-mnemonic__text"></p>
+        </div>
+      </div>
+
+      <!-- Drawing Box -->
+      <div class="canvas-stage">
+        <div id="draw-box" class="draw-box">
+          <!-- 2x2 Japanese Crosshair Guide -->
+          <svg class="guide-grid" viewBox="0 0 109 109" aria-hidden="true">
+            <line x1="54.5" y1="0" x2="54.5" y2="109" class="guide-grid__line" />
+            <line x1="0" y1="54.5" x2="109" y2="54.5" class="guide-grid__line" />
+            <rect x="0.75" y="0.75" width="107.5" height="107.5" rx="6" class="guide-grid__border" />
+          </svg>
+
+          <!-- KanjiVG SVG Layers -->
+          <svg id="svg-layer" class="svg-layer" viewBox="0 0 109 109" aria-hidden="true">
+            <g id="svg-stencil"></g>
+            <g id="svg-active-guide"></g>
+            <g id="svg-completed"></g>
+            <g id="svg-animation"></g>
+          </svg>
+
+          <!-- Live Ink Canvas -->
+          <canvas id="draw-canvas" class="draw-canvas"></canvas>
+
+          <!-- Stroke Counter Pill -->
+          <div id="stroke-counter" class="stroke-counter" aria-live="polite">0 / 0</div>
+
+          <!-- Inline Feedback Pill -->
+          <div id="stroke-feedback" class="stroke-feedback" role="status" aria-live="polite" hidden></div>
+
+          <!-- Completion Overlay -->
+          <div id="complete-overlay" class="complete-overlay" hidden>
+            <div class="complete-badge">
+              <span class="complete-badge__check" aria-hidden="true">✓</span>
+              <span id="complete-badge-text">Чудово!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Step 1 (Intro) Controls -->
+      <div id="intro-actions" class="intro-actions" hidden>
+        <button id="btn-replay-intro" class="btn btn--secondary" type="button">
+          ▶ Повторити анімацію
+        </button>
+        <button id="btn-start-trace" class="btn btn--primary" type="button">
+          Почати обведення →
+        </button>
+      </div>
+
+      <!-- Next Card Bar (shown briefly on completion) -->
+      <div id="next-actions" class="next-actions" hidden>
+        <button id="btn-next-card" class="btn btn--emerald btn--full" type="button">
+          Далі →
+        </button>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <nav id="practice-actions" class="action-bar" aria-label="Дії з карткою">
+        <button id="btn-audio" class="action-btn" type="button">
+          <span class="action-btn__icon" aria-hidden="true">🔊</span>
+          <span class="action-btn__label">Озвучити</span>
+        </button>
+        <button id="btn-hint" class="action-btn" type="button">
+          <span class="action-btn__icon" aria-hidden="true">💡</span>
+          <span class="action-btn__label">Підказка</span>
+        </button>
+        <button id="btn-animate" class="action-btn" type="button">
+          <span class="action-btn__icon" aria-hidden="true">▶</span>
+          <span class="action-btn__label">Анімація</span>
+        </button>
+        <button id="btn-clear" class="action-btn" type="button">
+          <span class="action-btn__icon" aria-hidden="true">↺</span>
+          <span class="action-btn__label">Стерти</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
+    <section id="view-summary" class="view" aria-label="Підсумок сесії" hidden>
+      <div class="summary-card">
+        <div class="summary-hero">
+          <div class="summary-hero__icon" aria-hidden="true">✨</div>
+          <h2 class="summary-hero__title">Сесію завершено!</h2>
+          <p id="summary-subtitle" class="summary-hero__subtitle">Чудова робота над письмом</p>
+        </div>
+
+        <div class="summary-metrics">
+          <div class="summary-metric">
+            <span id="summary-completed" class="summary-metric__value">0</span>
+            <span class="summary-metric__label">Завершено</span>
+          </div>
+          <div class="summary-metric summary-metric--emerald">
+            <span id="summary-accuracy" class="summary-metric__value">100%</span>
+            <span class="summary-metric__label">Точність</span>
+          </div>
+          <div class="summary-metric summary-metric--warn">
+            <span id="summary-mistakes" class="summary-metric__value">0</span>
+            <span class="summary-metric__label">Помилок</span>
+          </div>
+        </div>
+
+        <div id="summary-weak-section" class="summary-weak" hidden>
+          <h3 class="summary-weak__title">Варто закріпити</h3>
+          <div id="summary-weak-list" class="summary-weak__list"></div>
+        </div>
+
+        <div id="summary-sync-status" class="summary-sync" hidden></div>
+
+        <div class="summary-actions">
+          <button id="btn-summary-home" class="btn btn--secondary" type="button">На головну</button>
+          <button id="btn-summary-again" class="btn btn--primary" type="button">Ще раунд</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="modal-settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <h2 id="settings-title" class="modal__title">Налаштування</h2>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <!-- Strictness -->
+        <div class="setting-group">
+          <label class="setting-label">Суворість перевірки рисок</label>
+          <div class="segmented" role="radiogroup" aria-label="Суворість перевірки">
+            <button type="button" class="segmented__btn" data-strictness="lenient">М'яко</button>
+            <button type="button" class="segmented__btn" data-strictness="normal">Нормально</button>
+            <button type="button" class="segmented__btn" data-strictness="strict">Строго</button>
+          </div>
+          <p class="setting-help">«Нормально» пробачає тремтіння пальця, але відхиляє неправильний напрямок чи порядок рисок.</p>
+        </div>
+
+        <!-- Toggles -->
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Автопідказка після 2 помилок</div>
+            <div class="setting-help">М'яко підсвічує потрібну риску після 2 невдалих спроб</div>
+          </div>
+          <label class="switch">
+            <input id="toggle-autohint" type="checkbox" checked />
+            <span class="switch__track"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Показувати читання для канджі</div>
+            <div class="setting-help">Відображає хірагану поруч зі значенням (можна перемикати на картці)</div>
+          </div>
+          <label class="switch">
+            <input id="toggle-kanji-reading" type="checkbox" checked />
+            <span class="switch__track"></span>
+          </label>
+        </div>
+
+        <hr class="modal__divider" />
+
+        <!-- GitHub Sync -->
+        <div class="setting-group">
+          <h3 class="setting-section-title">GitHub Sync (між пристроями)</h3>
+          <p class="setting-help">Токен зберігається виключно локально у <code>localStorage</code> вашого браузера.</p>
+
+          <div class="form-field">
+            <label for="input-gh-repo" class="form-label">Репозиторій (<code>owner/repo</code>)</label>
+            <input id="input-gh-repo" class="form-input" type="text" placeholder="username/jp-write" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="form-field">
+            <label for="input-gh-branch" class="form-label">Гілка</label>
+            <input id="input-gh-branch" class="form-input" type="text" placeholder="main" value="main" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="form-field">
+            <label for="input-gh-token" class="form-label">Fine-grained Personal Access Token</label>
+            <input id="input-gh-token" class="form-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+          </div>
+
+          <button id="btn-save-sync" class="btn btn--primary btn--full" type="button">
+            Зберегти і синхронізувати
+          </button>
+          <p id="settings-sync-status" class="sync-status-msg" aria-live="polite"></p>
+        </div>
+
+        <hr class="modal__divider" />
+
+        <!-- Manual Export / Import -->
+        <div class="setting-group">
+          <h3 class="setting-section-title">Резервна копія (<code>stats.json</code>)</h3>
+          <div class="backup-actions">
+            <button id="btn-export-stats" class="btn btn--secondary" type="button">Експорт JSON</button>
+            <button id="btn-import-stats" class="btn btn--secondary" type="button">Імпорт JSON</button>
+            <input id="input-import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

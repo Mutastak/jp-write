@@ -1,0 +1,625 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T23:23:16Z",
+  "hiragana": [
+    {
+      "char": "あ",
+      "reading_ua": "а",
+      "group": "あ",
+      "audio": null
+    },
+    {
+      "char": "い",
+      "reading_ua": "і",
+      "group": "あ",
+      "audio": null
+    },
+    {
+      "char": "う",
+      "reading_ua": "у",
+      "group": "あ",
+      "audio": null
+    },
+    {
+      "char": "え",
+      "reading_ua": "е",
+      "group": "あ",
+      "audio": null
+    },
+    {
+      "char": "お",
+      "reading_ua": "о",
+      "group": "あ",
+      "audio": null
+    },
+    {
+      "char": "か",
+      "reading_ua": "ка",
+      "group": "か",
+      "audio": null
+    },
+    {
+      "char": "き",
+      "reading_ua": "кі",
+      "group": "か",
+      "audio": null
+    },
+    {
+      "char": "く",
+      "reading_ua": "ку",
+      "group": "か",
+      "audio": null
+    },
+    {
+      "char": "け",
+      "reading_ua": "ке",
+      "group": "か",
+      "audio": null
+    },
+    {
+      "char": "こ",
+      "reading_ua": "ко",
+      "group": "か",
+      "audio": null
+    },
+    {
+      "char": "さ",
+      "reading_ua": "са",
+      "group": "さ",
+      "audio": null
+    },
+    {
+      "char": "し",
+      "reading_ua": "ші",
+      "group": "さ",
+      "audio": null
+    },
+    {
+      "char": "す",
+      "reading_ua": "су",
+      "group": "さ",
+      "audio": null
+    },
+    {
+      "char": "せ",
+      "reading_ua": "се",
+      "group": "さ",
+      "audio": null
+    },
+    {
+      "char": "そ",
+      "reading_ua": "со",
+      "group": "さ",
+      "audio": null
+    },
+    {
+      "char": "た",
+      "reading_ua": "та",
+      "group": "た",
+      "audio": null
+    },
+    {
+      "char": "ち",
+      "reading_ua": "чі",
+      "group": "た",
+      "audio": null
+    },
+    {
+      "char": "つ",
+      "reading_ua": "цу",
+      "group": "た",
+      "audio": null
+    },
+    {
+      "char": "て",
+      "reading_ua": "те",
+      "group": "た",
+      "audio": null
+    },
+    {
+      "char": "と",
+      "reading_ua": "то",
+      "group": "た",
+      "audio": null
+    },
+    {
+      "char": "な",
+      "reading_ua": "на",
+      "group": "な",
+      "audio": null
+    },
+    {
+      "char": "に",
+      "reading_ua": "ні",
+      "group": "な",
+      "audio": null
+    },
+    {
+      "char": "ぬ",
+      "reading_ua": "ну",
+      "group": "な",
+      "audio": null
+    },
+    {
+      "char": "ね",
+      "reading_ua": "не",
+      "group": "な",
+      "audio": null
+    },
+    {
+      "char": "の",
+      "reading_ua": "но",
+      "group": "な",
+      "audio": null
+    },
+    {
+      "char": "は",
+      "reading_ua": "ха",
+      "group": "は",
+      "audio": null
+    },
+    {
+      "char": "ひ",
+      "reading_ua": "хі",
+      "group": "は",
+      "audio": null
+    },
+    {
+      "char": "ふ",
+      "reading_ua": "фу",
+      "group": "は",
+      "audio": null
+    },
+    {
+      "char": "へ",
+      "reading_ua": "хе",
+      "group": "は",
+      "audio": null
+    },
+    {
+      "char": "ほ",
+      "reading_ua": "хо",
+      "group": "は",
+      "audio": null
+    },
+    {
+      "char": "ま",
+      "reading_ua": "ма",
+      "group": "ま",
+      "audio": null
+    },
+    {
+      "char": "み",
+      "reading_ua": "мі",
+      "group": "ま",
+      "audio": null
+    },
+    {
+      "char": "む",
+      "reading_ua": "му",
+      "group": "ま",
+      "audio": null
+    },
+    {
+      "char": "め",
+      "reading_ua": "ме",
+      "group": "ま",
+      "audio": null
+    },
+    {
+      "char": "も",
+      "reading_ua": "мо",
+      "group": "ま",
+      "audio": null
+    },
+    {
+      "char": "や",
+      "reading_ua": "я",
+      "group": "や",
+      "audio": null
+    },
+    {
+      "char": "ゆ",
+      "reading_ua": "ю",
+      "group": "や",
+      "audio": null
+    },
+    {
+      "char": "よ",
+      "reading_ua": "йо",
+      "group": "や",
+      "audio": null
+    },
+    {
+      "char": "ら",
+      "reading_ua": "ра",
+      "group": "ら",
+      "audio": null
+    },
+    {
+      "char": "り",
+      "reading_ua": "рі",
+      "group": "ら",
+      "audio": null
+    },
+    {
+      "char": "る",
+      "reading_ua": "ру",
+      "group": "ら",
+      "audio": null
+    },
+    {
+      "char": "れ",
+      "reading_ua": "ре",
+      "group": "ら",
+      "audio": null
+    },
+    {
+      "char": "ろ",
+      "reading_ua": "ро",
+      "group": "ら",
+      "audio": null
+    },
+    {
+      "char": "わ",
+      "reading_ua": "ва",
+      "group": "わ",
+      "audio": null
+    },
+    {
+      "char": "を",
+      "reading_ua": "о (во)",
+      "group": "わ",
+      "audio": null
+    },
+    {
+      "char": "ん",
+      "reading_ua": "н",
+      "group": "わ",
+      "audio": null
+    }
+  ],
+  "katakana": [
+    {
+      "char": "ア",
+      "reading_ua": "а",
+      "group": "ア",
+      "audio": null
+    },
+    {
+      "char": "イ",
+      "reading_ua": "і",
+      "group": "ア",
+      "audio": null
+    },
+    {
+      "char": "ウ",
+      "reading_ua": "у",
+      "group": "ア",
+      "audio": null
+    },
+    {
+      "char": "エ",
+      "reading_ua": "е",
+      "group": "ア",
+      "audio": null
+    },
+    {
+      "char": "オ",
+      "reading_ua": "о",
+      "group": "ア",
+      "audio": null
+    },
+    {
+      "char": "カ",
+      "reading_ua": "ка",
+      "group": "カ",
+      "audio": null
+    },
+    {
+      "char": "キ",
+      "reading_ua": "кі",
+      "group": "カ",
+      "audio": null
+    },
+    {
+      "char": "ク",
+      "reading_ua": "ку",
+      "group": "カ",
+      "audio": null
+    },
+    {
+      "char": "ケ",
+      "reading_ua": "ке",
+      "group": "カ",
+      "audio": null
+    },
+    {
+      "char": "コ",
+      "reading_ua": "ко",
+      "group": "カ",
+      "audio": null
+    },
+    {
+      "char": "サ",
+      "reading_ua": "са",
+      "group": "サ",
+      "audio": null
+    },
+    {
+      "char": "シ",
+      "reading_ua": "ші",
+      "group": "サ",
+      "audio": null
+    },
+    {
+      "char": "ス",
+      "reading_ua": "су",
+      "group": "サ",
+      "audio": null
+    },
+    {
+      "char": "セ",
+      "reading_ua": "се",
+      "group": "サ",
+      "audio": null
+    },
+    {
+      "char": "ソ",
+      "reading_ua": "со",
+      "group": "サ",
+      "audio": null
+    },
+    {
+      "char": "タ",
+      "reading_ua": "та",
+      "group": "タ",
+      "audio": null
+    },
+    {
+      "char": "チ",
+      "reading_ua": "чі",
+      "group": "タ",
+      "audio": null
+    },
+    {
+      "char": "ツ",
+      "reading_ua": "цу",
+      "group": "タ",
+      "audio": null
+    },
+    {
+      "char": "テ",
+      "reading_ua": "те",
+      "group": "タ",
+      "audio": null
+    },
+    {
+      "char": "ト",
+      "reading_ua": "то",
+      "group": "タ",
+      "audio": null
+    },
+    {
+      "char": "ナ",
+      "reading_ua": "на",
+      "group": "ナ",
+      "audio": null
+    },
+    {
+      "char": "ニ",
+      "reading_ua": "ні",
+      "group": "ナ",
+      "audio": null
+    },
+    {
+      "char": "ヌ",
+      "reading_ua": "ну",
+      "group": "ナ",
+      "audio": null
+    },
+    {
+      "char": "ネ",
+      "reading_ua": "не",
+      "group": "ナ",
+      "audio": null
+    },
+    {
+      "char": "ノ",
+      "reading_ua": "но",
+      "group": "ナ",
+      "audio": null
+    },
+    {
+      "char": "ハ",
+      "reading_ua": "ха",
+      "group": "ハ",
+      "audio": null
+    },
+    {
+      "char": "ヒ",
+      "reading_ua": "хі",
+      "group": "ハ",
+      "audio": null
+    },
+    {
+      "char": "フ",
+      "reading_ua": "фу",
+      "group": "ハ",
+      "audio": null
+    },
+    {
+      "char": "ヘ",
+      "reading_ua": "хе",
+      "group": "ハ",
+      "audio": null
+    },
+    {
+      "char": "ホ",
+      "reading_ua": "хо",
+      "group": "ハ",
+      "audio": null
+    },
+    {
+      "char": "マ",
+      "reading_ua": "ма",
+      "group": "マ",
+      "audio": null
+    },
+    {
+      "char": "ミ",
+      "reading_ua": "мі",
+      "group": "マ",
+      "audio": null
+    },
+    {
+      "char": "ム",
+      "reading_ua": "му",
+      "group": "マ",
+      "audio": null
+    },
+    {
+      "char": "メ",
+      "reading_ua": "ме",
+      "group": "マ",
+      "audio": null
+    },
+    {
+      "char": "モ",
+      "reading_ua": "мо",
+      "group": "マ",
+      "audio": null
+    },
+    {
+      "char": "ヤ",
+      "reading_ua": "я",
+      "group": "ヤ",
+      "audio": null
+    },
+    {
+      "char": "ユ",
+      "reading_ua": "ю",
+      "group": "ヤ",
+      "audio": null
+    },
+    {
+      "char": "ヨ",
+      "reading_ua": "йо",
+      "group": "ヤ",
+      "audio": null
+    },
+    {
+      "char": "ラ",
+      "reading_ua": "ра",
+      "group": "ラ",
+      "audio": null
+    },
+    {
+      "char": "リ",
+      "reading_ua": "рі",
+      "group": "ラ",
+      "audio": null
+    },
+    {
+      "char": "ル",
+      "reading_ua": "ру",
+      "group": "ラ",
+      "audio": null
+    },
+    {
+      "char": "レ",
+      "reading_ua": "ре",
+      "group": "ラ",
+      "audio": null
+    },
+    {
+      "char": "ロ",
+      "reading_ua": "ро",
+      "group": "ラ",
+      "audio": null
+    },
+    {
+      "char": "ワ",
+      "reading_ua": "ва",
+      "group": "ワ",
+      "audio": null
+    },
+    {
+      "char": "ヲ",
+      "reading_ua": "о (во)",
+      "group": "ワ",
+      "audio": null
+    },
+    {
+      "char": "ン",
+      "reading_ua": "н",
+      "group": "ワ",
+      "audio": null
+    }
+  ],
+  "kanji": [
+    {
+      "char": "私",
+      "reading_kana": "わたし",
+      "meaning_ua": "я",
+      "example_jp": "私はウクライナ人です。",
+      "example_ua": "Я українець / українка.",
+      "mnemonic_ua": "Колос рису (禾) зліва та власне «я» (ム) справа — мій особистий урожай.",
+      "audio": "data/audio/kanji_79c1.mp3"
+    },
+    {
+      "char": "人",
+      "reading_kana": "ひと",
+      "meaning_ua": "людина",
+      "example_jp": "あの人は日本人です。",
+      "example_ua": "Та людина — японець.",
+      "mnemonic_ua": "Дві ноги людини, що впевнено крокує вперед.",
+      "audio": "data/audio/kanji_4eba.mp3"
+    },
+    {
+      "char": "日",
+      "reading_kana": "ひ / にち",
+      "meaning_ua": "сонце, день",
+      "example_jp": "これは日本のアニメです。",
+      "example_ua": "Це японське аніме.",
+      "mnemonic_ua": "Віконце з перекладиною, крізь яке світить сонце.",
+      "audio": "data/audio/kanji_65e5.mp3"
+    },
+    {
+      "char": "本",
+      "reading_kana": "ほん",
+      "meaning_ua": "книга; основа",
+      "example_jp": "これは私の本です。",
+      "example_ua": "Це моя книга.",
+      "mnemonic_ua": "Дерево (木) з рискою біля кореня — основа (і папір для книги).",
+      "audio": "data/audio/kanji_672c.mp3"
+    },
+    {
+      "char": "水",
+      "reading_kana": "みず",
+      "meaning_ua": "вода",
+      "example_jp": "お水をください。",
+      "example_ua": "Дайте, будь ласка, води.",
+      "mnemonic_ua": "Потік води з бризками по боках.",
+      "audio": "data/audio/kanji_6c34.mp3"
+    },
+    {
+      "char": "猫",
+      "reading_kana": "ねこ",
+      "meaning_ua": "кіт",
+      "example_jp": "これは私の猫です。",
+      "example_ua": "Це мій кіт.",
+      "mnemonic_ua": "Звірятко (犭) серед трави (艹) на рисовому полі (田) — кіт на полюванні.",
+      "audio": "data/audio/kanji_732b.mp3"
+    },
+    {
+      "char": "犬",
+      "reading_kana": "いぬ",
+      "meaning_ua": "собака",
+      "example_jp": "あれは犬です。",
+      "example_ua": "Он те — собака.",
+      "mnemonic_ua": "Великий (大) силует із крапкою-вушком (丶) зверху праворуч.",
+      "audio": "data/audio/kanji_72ac.mp3"
+    }
+  ]
+}
