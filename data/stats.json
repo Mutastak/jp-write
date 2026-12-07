@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:40:59.970Z",
+  "updated_at": "2026-12-07T07:46:46.159Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -136,14 +136,14 @@
     },
     "人": {
       "stage": "review",
-      "reps": 1,
-      "interval": 1,
-      "ease": 2.6,
-      "due": "2026-12-08T00:24:55.921Z",
+      "reps": 2,
+      "interval": 6,
+      "ease": 2.7,
+      "due": "2026-12-13T07:46:42.083Z",
       "lapses": 0,
       "last_mistakes": 0,
-      "total_reviews": 1,
-      "updated_at": "2026-12-07T00:24:55.921Z"
+      "total_reviews": 2,
+      "updated_at": "2026-12-07T07:46:42.083Z"
     },
     "エ": {
       "stage": "review",
@@ -177,6 +177,39 @@
       "last_mistakes": 1,
       "total_reviews": 1,
       "updated_at": "2026-12-07T00:29:08.687Z"
+    },
+    "水": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-08T07:45:41.740Z",
+      "lapses": 0,
+      "last_mistakes": 2,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T07:45:41.740Z"
+    },
+    "猫": {
+      "stage": "learning",
+      "reps": 0,
+      "interval": 1,
+      "ease": 2.3,
+      "due": "2026-12-08T07:46:18.791Z",
+      "lapses": 1,
+      "last_mistakes": 4,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T07:46:18.791Z"
+    },
+    "犬": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-08T07:46:35.110Z",
+      "lapses": 0,
+      "last_mistakes": 1,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T07:46:35.110Z"
     }
   }
 }
