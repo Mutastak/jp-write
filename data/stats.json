@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:17:04.043Z",
+  "updated_at": "2026-12-07T00:17:21.211Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -37,14 +37,14 @@
     },
     "え": {
       "stage": "review",
-      "reps": 2,
-      "interval": 1,
-      "ease": 2.46,
-      "due": "2026-12-08T00:17:01.496Z",
+      "reps": 3,
+      "interval": 2.6,
+      "ease": 2.56,
+      "due": "2026-12-09T14:41:18.658Z",
       "lapses": 0,
-      "last_mistakes": 2,
-      "total_reviews": 2,
-      "updated_at": "2026-12-07T00:17:01.496Z"
+      "last_mistakes": 0,
+      "total_reviews": 3,
+      "updated_at": "2026-12-07T00:17:18.658Z"
     },
     "お": {
       "stage": "learning",
@@ -125,14 +125,14 @@
     },
     "私": {
       "stage": "review",
-      "reps": 5,
-      "interval": 39.4,
-      "ease": 2.46,
-      "due": "2027-01-15T09:49:50.281Z",
+      "reps": 6,
+      "interval": 100.9,
+      "ease": 2.56,
+      "due": "2027-03-17T21:53:12.626Z",
       "lapses": 1,
       "last_mistakes": 0,
-      "total_reviews": 5,
-      "updated_at": "2026-12-07T00:13:50.281Z"
+      "total_reviews": 6,
+      "updated_at": "2026-12-07T00:17:12.626Z"
     }
   }
 }
