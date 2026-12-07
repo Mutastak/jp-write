@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:24:36.120Z",
+  "updated_at": "2026-12-07T00:24:43.537Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -81,14 +81,14 @@
     },
     "く": {
       "stage": "review",
-      "reps": 2,
-      "interval": 1,
-      "ease": 2.46,
-      "due": "2026-12-08T00:24:34.521Z",
+      "reps": 3,
+      "interval": 2.6,
+      "ease": 2.56,
+      "due": "2026-12-09T14:48:41.920Z",
       "lapses": 0,
-      "last_mistakes": 2,
-      "total_reviews": 2,
-      "updated_at": "2026-12-07T00:24:34.521Z"
+      "last_mistakes": 0,
+      "total_reviews": 3,
+      "updated_at": "2026-12-07T00:24:41.920Z"
     },
     "ア": {
       "stage": "review",
