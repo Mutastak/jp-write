@@ -92,11 +92,52 @@
           <h2 class="mode-card__title">Катакана (46)</h2>
           <p class="mode-card__desc" id="desc-katakana">Слова іншомовного походження</p>
         </button>
+
+        <button id="btn-open-library" class="mode-card mode-card--library" type="button">
+          <div class="mode-card__top">
+            <span class="mode-card__badge">Довідник</span>
+            <span id="badge-library" class="mode-card__count">99 знаків</span>
+          </div>
+          <h2 class="mode-card__title">База знаків і статистика</h2>
+          <p class="mode-card__desc">Анімація рисок, озвучка, графік повторень і вільна практика поза SRS</p>
+        </button>
       </main>
 
       <footer class="home-footer">
         <p id="deck-meta-text" class="home-footer__text">Завантаження колоди…</p>
       </footer>
+    </section>
+
+    <!-- ==================== LIBRARY VIEW ==================== -->
+    <section id="view-library" class="view" aria-label="База знаків" hidden>
+      <header class="practice-header">
+        <button id="btn-library-back" class="icon-btn" type="button" aria-label="Назад на головну" title="Назад">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="library-header-text">
+          <h2 class="library-title">База знаків</h2>
+          <p id="library-subtitle" class="library-subtitle">Натисни на знак для анімації, звуку й статистики</p>
+        </div>
+      </header>
+
+      <div class="segmented library-tabs" id="library-tabs" role="tablist" aria-label="Категорія знаків">
+        <button type="button" class="segmented__btn segmented__btn--active" data-lib-tab="kanji">Канджі</button>
+        <button type="button" class="segmented__btn" data-lib-tab="hiragana">Хірагана</button>
+        <button type="button" class="segmented__btn" data-lib-tab="katakana">Катакана</button>
+      </div>
+
+      <input id="input-library-search" class="form-input library-search" type="search" placeholder="Пошук: знак, читання або значення…" autocomplete="off" />
+
+      <div class="library-legend" aria-label="Легенда статусів">
+        <span><i class="status-dot status-dot--new"></i>Новий</span>
+        <span><i class="status-dot status-dot--ok"></i>Вивчено</span>
+        <span><i class="status-dot status-dot--due"></i>Сьогодні</span>
+        <span><i class="status-dot status-dot--weak"></i>Слабкий</span>
+      </div>
+
+      <div id="library-grid" class="library-grid"></div>
     </section>
 
     <!-- ==================== PRACTICE VIEW ==================== -->
@@ -348,6 +389,81 @@
             <input id="input-import-file" type="file" accept="application/json,.json" hidden />
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHARACTER DETAIL MODAL ==================== -->
+  <div id="modal-char-detail" class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal__backdrop" data-close-detail="true"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="detail-header-title">
+          <span id="detail-char-glyph" class="detail-glyph" lang="ja">あ</span>
+          <div>
+            <h2 id="detail-title" class="modal__title">—</h2>
+            <p id="detail-subtitle" class="detail-subtitle"></p>
+          </div>
+        </div>
+        <div class="detail-header-actions">
+          <button id="btn-detail-audio" class="icon-btn" type="button" aria-label="Озвучити" title="Озвучити">🔊</button>
+          <button id="btn-close-detail" class="icon-btn" type="button" aria-label="Закрити">✕</button>
+        </div>
+      </div>
+
+      <div class="modal__body">
+        <div class="detail-preview-wrap">
+          <div class="detail-preview-box">
+            <svg class="guide-grid" viewBox="0 0 109 109" aria-hidden="true">
+              <line x1="54.5" y1="0" x2="54.5" y2="109" class="guide-grid__line" />
+              <line x1="0" y1="54.5" x2="109" y2="54.5" class="guide-grid__line" />
+              <rect x="0.75" y="0.75" width="107.5" height="107.5" rx="6" class="guide-grid__border" />
+            </svg>
+            <svg class="svg-layer" viewBox="0 0 109 109" aria-hidden="true">
+              <g id="svg-detail-stencil"></g>
+              <g id="svg-detail-anim"></g>
+            </svg>
+          </div>
+          <div class="detail-preview-controls">
+            <span id="detail-strokes-count" class="detail-strokes-count">0 рисок</span>
+            <button id="btn-detail-replay" class="btn btn--secondary" type="button">▶ Анімація рисок</button>
+          </div>
+        </div>
+
+        <div id="detail-extra-info" class="detail-extra" hidden>
+          <p id="detail-example-jp" class="prompt-example__jp" lang="ja"></p>
+          <p id="detail-example-ua" class="prompt-example__ua"></p>
+          <p id="detail-mnemonic" class="detail-mnemonic"></p>
+        </div>
+
+        <div class="detail-srs">
+          <div class="detail-srs__head">
+            <span class="setting-label">Статистика SRS</span>
+            <span id="detail-status-pill" class="detail-status-pill">Новий</span>
+          </div>
+          <div class="detail-stats-grid">
+            <div class="detail-stat">
+              <span class="detail-stat__label">Наступне повторення</span>
+              <span id="detail-stat-due" class="detail-stat__val">—</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">Інтервал</span>
+              <span id="detail-stat-interval" class="detail-stat__val">—</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">Повторень</span>
+              <span id="detail-stat-reps" class="detail-stat__val">0</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">Провалів / Легкість</span>
+              <span id="detail-stat-lapses" class="detail-stat__val">0 · 2.50</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-detail-practice" class="btn btn--primary btn--full" type="button">
+          ✍️ Потренуватися поза курсом
+        </button>
       </div>
     </div>
   </div>

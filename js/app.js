@@ -21,7 +21,7 @@ import {
 import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.4';
+const APP_VERSION = 'v1.5';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -42,6 +42,12 @@ const appState = {
 
   // Active session
   mode: 'weak_due',
+  freePractice: false,
+  returnView: 'home',
+  libraryTab: 'kanji',
+  libraryQuery: '',
+  detailItem: null,
+  detailAnimCancel: null,
   queue: [],
   queueIndex: 0,
   sessionCompleted: 0,
@@ -76,10 +82,13 @@ const $ = (id) => document.getElementById(id);
 
 const els = {
   viewHome: $('view-home'),
+  viewLibrary: $('view-library'),
   viewPractice: $('view-practice'),
   viewSummary: $('view-summary'),
 
   // Home
+  btnOpenLibrary: $('btn-open-library'),
+  badgeLibrary: $('badge-library'),
   btnSyncPill: $('btn-sync-pill'),
   syncPillText: $('sync-pill-text'),
   btnSettings: $('btn-settings'),
@@ -159,6 +168,32 @@ const els = {
   btnImportStats: $('btn-import-stats'),
   inputImportFile: $('input-import-file'),
 
+  // Library & Character Detail
+  btnLibraryBack: $('btn-library-back'),
+  libraryTabs: $('library-tabs'),
+  inputLibrarySearch: $('input-library-search'),
+  libraryGrid: $('library-grid'),
+  modalCharDetail: $('modal-char-detail'),
+  detailCharGlyph: $('detail-char-glyph'),
+  detailTitle: $('detail-title'),
+  detailSubtitle: $('detail-subtitle'),
+  btnDetailAudio: $('btn-detail-audio'),
+  btnCloseDetail: $('btn-close-detail'),
+  svgDetailStencil: $('svg-detail-stencil'),
+  svgDetailAnim: $('svg-detail-anim'),
+  detailStrokesCount: $('detail-strokes-count'),
+  btnDetailReplay: $('btn-detail-replay'),
+  detailExtraInfo: $('detail-extra-info'),
+  detailExampleJp: $('detail-example-jp'),
+  detailExampleUa: $('detail-example-ua'),
+  detailMnemonic: $('detail-mnemonic'),
+  detailStatusPill: $('detail-status-pill'),
+  detailStatDue: $('detail-stat-due'),
+  detailStatInterval: $('detail-stat-interval'),
+  detailStatReps: $('detail-stat-reps'),
+  detailStatLapses: $('detail-stat-lapses'),
+  btnDetailPractice: $('btn-detail-practice'),
+
   toast: $('toast'),
 };
 
@@ -213,10 +248,12 @@ function showToast(message, duration = 2600) {
 
 function switchView(target) {
   els.viewHome.hidden = target !== 'home';
+  els.viewLibrary.hidden = target !== 'library';
   els.viewPractice.hidden = target !== 'practice';
   els.viewSummary.hidden = target !== 'summary';
 
   els.viewHome.classList.toggle('view--active', target === 'home');
+  els.viewLibrary.classList.toggle('view--active', target === 'library');
   els.viewPractice.classList.toggle('view--active', target === 'practice');
   els.viewSummary.classList.toggle('view--active', target === 'summary');
 
@@ -595,6 +632,8 @@ function startSession(mode) {
   }
 
   appState.mode = mode;
+  appState.freePractice = false;
+  appState.returnView = 'home';
   appState.queue = queue.map((item) => ({ ...item, requeueCount: 0 }));
   appState.queueIndex = 0;
   appState.sessionCompleted = 0;
@@ -628,14 +667,18 @@ function loadCard(index) {
   appState.cardCompleted = false;
   appState.cardReadingRevealed = appState.settings.showKanjiReading;
 
-  // Determine step: new cards start with Learning Intro -> Trace -> Recall
-  const stage = card.cardState?.stage || 'new';
-  if (stage === 'new') {
-    appState.cardStep = 'intro';
-  } else if (stage === 'learning') {
+  // Determine step: free practice starts straight in recall; new cards start with Learning Intro -> Trace -> Recall
+  if (appState.freePractice) {
     appState.cardStep = 'recall';
   } else {
-    appState.cardStep = 'review';
+    const stage = card.cardState?.stage || 'new';
+    if (stage === 'new') {
+      appState.cardStep = 'intro';
+    } else if (stage === 'learning') {
+      appState.cardStep = 'recall';
+    } else {
+      appState.cardStep = 'review';
+    }
   }
 
   renderProgress();
@@ -683,7 +726,9 @@ function enterCardStep(step) {
     renderStencil(paths);
     renderActiveGuide(paths[0], true);
   } else if (step === 'recall') {
-    els.stageBadge.textContent = 'Навчання: По пам\'яті';
+    els.stageBadge.textContent = appState.freePractice
+      ? 'Вільна практика (поза SRS)'
+      : 'Навчання: По пам\'яті';
     els.stageBadge.dataset.stage = 'recall';
     els.introActions.hidden = true;
     els.practiceActions.hidden = false;
@@ -704,6 +749,11 @@ function enterCardStep(step) {
 }
 
 function renderProgress() {
+  if (appState.freePractice) {
+    els.progressText.textContent = 'Вільний режим';
+    els.progressFill.style.width = '100%';
+    return;
+  }
   const total = appState.queue.length;
   const current = Math.min(appState.queueIndex + 1, total);
   els.progressText.textContent = `${current} / ${total}`;
@@ -771,6 +821,16 @@ function onCharacterComplete() {
     return;
   }
 
+  // Free practice mode: never touch SRS stats, allow unlimited repetition
+  if (appState.freePractice) {
+    els.completeBadgeText.textContent =
+      appState.cardMistakes === 0 ? 'Ідеально! (поза SRS)' : 'Зараховано! (поза SRS)';
+    els.btnNextCard.textContent = 'Ще раз ↺';
+    els.completeOverlay.hidden = false;
+    els.nextActions.hidden = false;
+    return;
+  }
+
   // Finishing recall or review -> grade SRS!
   const card = getCurrentCard();
   const result = {
@@ -806,6 +866,7 @@ function onCharacterComplete() {
       appState.cardMistakes === 0 ? 'Ідеально!' : 'Зараховано!';
   }
 
+  els.btnNextCard.textContent = 'Далі →';
   els.completeOverlay.hidden = false;
   els.nextActions.hidden = false;
 
@@ -816,6 +877,10 @@ function onCharacterComplete() {
 
 function advanceToNextCard() {
   clearTimeout(appState.autoAdvanceTimer);
+  if (appState.freePractice) {
+    loadCard(0);
+    return;
+  }
   if (appState.queueIndex + 1 >= appState.queue.length) {
     finishSession();
   } else {
@@ -927,6 +992,7 @@ function refreshHomeStats() {
   const updated = appState.deck.updated_at
     ? new Date(appState.deck.updated_at).toLocaleDateString('uk-UA')
     : '';
+  els.badgeLibrary.textContent = `${counts.all.total} знаків`;
   els.deckMetaText.textContent = `У колоді: ${counts.all.total} знаків${updated ? ` · оновлено ${updated}` : ''} · ${APP_VERSION}`;
 }
 
@@ -970,6 +1036,219 @@ async function runGitHubSync(silent = false) {
   } finally {
     appState.syncBusy = false;
   }
+}
+
+// ==================== Character Library & Detail ====================
+
+function getCardStatusInfo(cardState) {
+  if (!cardState || cardState.stage === 'new') {
+    return { key: 'new', label: 'Новий', dotClass: 'status-dot--new', pillClass: '' };
+  }
+  const nowMs = Date.now();
+  const dueMs = Date.parse(cardState.due || '') || 0;
+  const isDue = dueMs > 0 && dueMs <= nowMs;
+  const isWeak =
+    cardState.stage === 'learning' ||
+    cardState.reps === 0 ||
+    cardState.last_mistakes >= 2 ||
+    (cardState.lapses > 0 && cardState.last_mistakes > 0);
+
+  if (isWeak) {
+    return { key: 'weak', label: 'Слабкий', dotClass: 'status-dot--weak', pillClass: 'detail-status-pill--weak' };
+  }
+  if (isDue) {
+    return { key: 'due', label: 'На сьогодні', dotClass: 'status-dot--due', pillClass: 'detail-status-pill--due' };
+  }
+  return { key: 'ok', label: 'Вивчено', dotClass: 'status-dot--ok', pillClass: 'detail-status-pill--ok' };
+}
+
+function formatDueRelative(cardState) {
+  if (!cardState || cardState.stage === 'new' || !cardState.due) {
+    return 'Не розпочато';
+  }
+  const dueMs = Date.parse(cardState.due);
+  if (Number.isNaN(dueMs)) return '—';
+  const diffDays = Math.ceil((dueMs - Date.now()) / (24 * 60 * 60 * 1000));
+  const dateStr = new Date(dueMs).toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
+  if (diffDays <= 0) return `Сьогодні (${dateStr})`;
+  if (diffDays === 1) return `Завтра (${dateStr})`;
+  return `Через ${diffDays} дн. (${dateStr})`;
+}
+
+function openLibrary(tab) {
+  if (tab) appState.libraryTab = tab;
+  els.libraryTabs.querySelectorAll('.segmented__btn').forEach((btn) => {
+    btn.classList.toggle('segmented__btn--active', btn.dataset.libTab === appState.libraryTab);
+  });
+  renderLibraryGrid();
+  switchView('library');
+}
+
+function renderLibraryGrid() {
+  if (!appState.deck) return;
+  const cat = appState.libraryTab;
+  const list = Array.isArray(appState.deck[cat]) ? appState.deck[cat] : [];
+  const q = appState.libraryQuery.trim().toLowerCase();
+  const cardsMap = (appState.stats && appState.stats.cards) || {};
+
+  const filtered = q
+    ? list.filter((item) => {
+        const hay = [item.char, item.reading_ua, item.reading_kana, item.meaning_ua, item.group]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+    : list;
+
+  els.libraryGrid.innerHTML = '';
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'library-empty';
+    empty.textContent = 'Нічого не знайдено';
+    els.libraryGrid.appendChild(empty);
+    return;
+  }
+
+  for (const item of filtered) {
+    const status = getCardStatusInfo(cardsMap[item.char]);
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'char-tile';
+
+    const dot = document.createElement('span');
+    dot.className = `status-dot char-tile__dot ${status.dotClass}`;
+    dot.title = status.label;
+
+    const glyph = document.createElement('span');
+    glyph.className = 'char-tile__glyph';
+    glyph.lang = 'ja';
+    glyph.textContent = item.char;
+
+    const meta = document.createElement('span');
+    meta.className = 'char-tile__meta';
+    meta.textContent = cat === 'kanji' ? (item.meaning_ua || item.reading_kana || '') : (item.reading_ua || '');
+
+    tile.append(dot, glyph, meta);
+    tile.addEventListener('click', () => openCharDetail(item, cat));
+    els.libraryGrid.appendChild(tile);
+  }
+}
+
+function cancelDetailAnimation() {
+  if (appState.detailAnimCancel) {
+    appState.detailAnimCancel();
+    appState.detailAnimCancel = null;
+  }
+  clearSvgGroup(els.svgDetailAnim);
+}
+
+function playDetailAnimation(paths) {
+  cancelDetailAnimation();
+  if (!paths || !paths.length) return;
+
+  let cancelled = false;
+  const timers = [];
+  appState.detailAnimCancel = () => {
+    cancelled = true;
+    timers.forEach((t) => clearTimeout(t));
+  };
+
+  let delay = 80;
+  paths.forEach((d) => {
+    const t = setTimeout(() => {
+      if (cancelled) return;
+      const p = createSvgPath(d, 'stroke-anim-path');
+      els.svgDetailAnim.appendChild(p);
+      let len = 100;
+      try {
+        len = p.getTotalLength() || 100;
+      } catch {
+        len = 100;
+      }
+      const duration = Math.max(240, Math.min(540, len * 4.5));
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = `${len}`;
+      p.style.transition = `stroke-dashoffset ${duration}ms ease-in-out`;
+      requestAnimationFrame(() => {
+        if (!cancelled) p.style.strokeDashoffset = '0';
+      });
+    }, delay);
+    timers.push(t);
+    delay += 430;
+  });
+}
+
+function openCharDetail(item, category) {
+  appState.detailItem = { ...item, category };
+  const paths = (appState.strokes && appState.strokes[item.char]) || [];
+  const cardState = (appState.stats && appState.stats.cards && appState.stats.cards[item.char]) || null;
+  const status = getCardStatusInfo(cardState);
+
+  els.detailCharGlyph.textContent = item.char;
+  if (category === 'kanji') {
+    els.detailTitle.textContent = item.meaning_ua || item.char;
+    els.detailSubtitle.textContent = item.reading_kana ? `Читання: ${item.reading_kana}` : 'Канджі';
+  } else {
+    const label = category === 'hiragana' ? 'Хірагана' : 'Катакана';
+    els.detailTitle.textContent = item.reading_ua || item.char;
+    els.detailSubtitle.textContent = item.group ? `${label} · ряд ${item.group}` : label;
+  }
+
+  // Stroke stencil & animation
+  clearSvgGroup(els.svgDetailStencil);
+  for (const d of paths) {
+    els.svgDetailStencil.appendChild(createSvgPath(d, 'stroke-stencil'));
+  }
+  els.detailStrokesCount.textContent = `${paths.length} ${paths.length === 1 ? 'риска' : paths.length < 5 ? 'риски' : 'рисок'}`;
+
+  // Extra info (example & mnemonic for kanji)
+  const hasExtra = Boolean(item.example_jp || item.mnemonic_ua);
+  els.detailExtraInfo.hidden = !hasExtra;
+  if (hasExtra) {
+    els.detailExampleJp.textContent = item.example_jp || '';
+    els.detailExampleUa.textContent = item.example_ua || '';
+    els.detailMnemonic.textContent = item.mnemonic_ua ? `💡 ${item.mnemonic_ua}` : '';
+  }
+
+  // SRS stats
+  els.detailStatusPill.textContent = status.label;
+  els.detailStatusPill.className = `detail-status-pill ${status.pillClass}`;
+  els.detailStatDue.textContent = formatDueRelative(cardState);
+  els.detailStatInterval.textContent = cardState && cardState.interval ? `${cardState.interval} дн.` : '—';
+  els.detailStatReps.textContent = String(cardState ? cardState.total_reviews || cardState.reps || 0 : 0);
+  const lapses = cardState ? cardState.lapses || 0 : 0;
+  const ease = cardState && cardState.ease ? Number(cardState.ease).toFixed(2) : '2.50';
+  els.detailStatLapses.textContent = `${lapses} · ${ease}`;
+
+  els.modalCharDetail.hidden = false;
+  playDetailAnimation(paths);
+}
+
+function closeCharDetail() {
+  cancelDetailAnimation();
+  stopAudio();
+  els.modalCharDetail.hidden = true;
+}
+
+function startFreePractice(item) {
+  if (!item || !appState.strokes || !appState.strokes[item.char]?.length) {
+    showToast('Немає даних рисок для цього знака');
+    return;
+  }
+  closeCharDetail();
+  appState.freePractice = true;
+  appState.returnView = 'library';
+  appState.queue = [{ ...item, cardState: appState.stats?.cards?.[item.char] || null, requeueCount: 0 }];
+  appState.queueIndex = 0;
+  appState.sessionCompleted = 0;
+  appState.sessionStrokesAttempted = 0;
+  appState.sessionStrokesAccepted = 0;
+  appState.sessionMistakes = 0;
+  appState.sessionWeakMap = new Map();
+
+  switchView('practice');
+  loadCard(0);
 }
 
 // ==================== Settings Modal ====================
@@ -1042,6 +1321,38 @@ function bindEvents() {
     startSession(card.dataset.mode);
   });
 
+  els.btnOpenLibrary.addEventListener('click', () => openLibrary());
+  els.btnLibraryBack.addEventListener('click', () => {
+    refreshHomeStats();
+    switchView('home');
+  });
+  els.libraryTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.segmented__btn[data-lib-tab]');
+    if (!btn) return;
+    openLibrary(btn.dataset.libTab);
+  });
+  els.inputLibrarySearch.addEventListener('input', () => {
+    appState.libraryQuery = els.inputLibrarySearch.value;
+    renderLibraryGrid();
+  });
+
+  // Character detail modal
+  els.btnCloseDetail.addEventListener('click', closeCharDetail);
+  els.modalCharDetail.addEventListener('click', (e) => {
+    if (e.target.dataset.closeDetail === 'true') closeCharDetail();
+  });
+  els.btnDetailAudio.addEventListener('click', () => {
+    if (appState.detailItem) playCharAudio(appState.detailItem);
+  });
+  els.btnDetailReplay.addEventListener('click', () => {
+    if (appState.detailItem) {
+      playDetailAnimation(appState.strokes?.[appState.detailItem.char] || []);
+    }
+  });
+  els.btnDetailPractice.addEventListener('click', () => {
+    if (appState.detailItem) startFreePractice(appState.detailItem);
+  });
+
   els.btnSyncPill.addEventListener('click', () => runGitHubSync(false));
   els.btnSettings.addEventListener('click', openSettingsModal);
 
@@ -1050,9 +1361,18 @@ function bindEvents() {
     stopAudio();
     cancelStrokeAnimation();
     clearTimeout(appState.autoAdvanceTimer);
+    const dest = appState.returnView || 'home';
+    const wasFree = appState.freePractice;
+    appState.freePractice = false;
+    appState.returnView = 'home';
     refreshHomeStats();
-    switchView('home');
-    if (appState.sessionCompleted > 0 && isSyncConfigured(loadSyncConfig())) {
+    if (dest === 'library') {
+      renderLibraryGrid();
+      switchView('library');
+    } else {
+      switchView('home');
+    }
+    if (!wasFree && appState.sessionCompleted > 0 && isSyncConfigured(loadSyncConfig())) {
       runGitHubSync(true);
     }
   });
@@ -1152,8 +1472,9 @@ function bindEvents() {
     if (e.target.dataset.closeModal === 'true') closeSettingsModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !els.modalSettings.hidden) {
-      closeSettingsModal();
+    if (e.key === 'Escape') {
+      if (!els.modalSettings.hidden) closeSettingsModal();
+      if (!els.modalCharDetail.hidden) closeCharDetail();
     }
   });
 
