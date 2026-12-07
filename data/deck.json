@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:21:13Z",
+  "updated_at": "2026-12-07T18:24:24Z",
   "hiragana": [
     {
       "char": "あ",
@@ -620,6 +620,33 @@
       "example_ua": "Он те — собака.",
       "mnemonic_ua": "Великий (大) силует із крапкою-вушком (丶) зверху праворуч.",
       "audio": "data/audio/kanji_72ac.mp3"
+    },
+    {
+      "char": "好",
+      "reading_kana": "すき",
+      "meaning_ua": "подобається, улюблений",
+      "example_jp": "私はアニメが好きです。",
+      "example_ua": "Я люблю аніме.",
+      "mnemonic_ua": "Жінка/мама (女) зліва + дитина (子) справа — тепло, любов і симпатія.",
+      "audio": "data/audio/kanji_597d.mp3"
+    },
+    {
+      "char": "何",
+      "reading_kana": "なに / なん",
+      "meaning_ua": "що?",
+      "example_jp": "これは何ですか？",
+      "example_ua": "Що це?",
+      "mnemonic_ua": "Людина (亻) схилилася над чимось і питає: «А що це таке?»",
+      "audio": "data/audio/kanji_4f55.mp3"
+    },
+    {
+      "char": "茶",
+      "reading_kana": "おちゃ / ちゃ",
+      "meaning_ua": "чай",
+      "example_jp": "私はお茶が好きです。",
+      "example_ua": "Мені подобається чай.",
+      "mnemonic_ua": "Зверху ключ «трава» (艹), знизу дерево/листя — чайне листя.",
+      "audio": "data/audio/kanji_8336.mp3"
     }
   ]
 }
