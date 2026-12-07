@@ -21,7 +21,7 @@ import {
 import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.6';
+const APP_VERSION = 'v1.7';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -544,6 +544,59 @@ function animateStrokesIntoGroup(group, paths, { autoClearAfter = false } = {}) 
   let cancelled = false;
   const timers = [];
   const activeAnims = [];
+  const placedLabels = [];
+
+  function pickLabelPosition(pts) {
+    const startPt = pts[0];
+    const nextPt = pts[Math.min(2, pts.length - 1)] || startPt;
+    const dx = nextPt.x - startPt.x;
+    const dy = nextPt.y - startPt.y;
+    const dLen = Math.hypot(dx, dy) || 1;
+    // Unit vector along stroke and perpendicular to stroke
+    const ux = dx / dLen;
+    const uy = dy / dLen;
+    const px = -uy;
+    const py = ux;
+
+    // Candidate positions around start point (prefer slightly ahead + perpendicular, then 8 radial fallbacks)
+    const r = 7.5;
+    const candidates = [
+      { x: startPt.x + ux * 4 + px * 6, y: startPt.y + uy * 4 + py * 6 },
+      { x: startPt.x + ux * 4 - px * 6, y: startPt.y + uy * 4 - py * 6 },
+      { x: startPt.x - ux * 6 + px * 4, y: startPt.y - uy * 6 + py * 4 },
+      { x: startPt.x + r, y: startPt.y - r },
+      { x: startPt.x - r, y: startPt.y - r },
+      { x: startPt.x - r, y: startPt.y + r },
+      { x: startPt.x + r, y: startPt.y + r },
+      { x: startPt.x, y: startPt.y - 9 },
+      { x: startPt.x - 9, y: startPt.y },
+      { x: startPt.x + 9, y: startPt.y },
+      { x: startPt.x, y: startPt.y + 9 },
+    ].map((c) => ({
+      x: Math.min(101, Math.max(7, c.x)),
+      y: Math.min(103, Math.max(10, c.y)),
+    }));
+
+    let best = candidates[0];
+    let bestMinDist = -1;
+    for (const c of candidates) {
+      let minDist = Infinity;
+      for (const p of placedLabels) {
+        const d = Math.hypot(c.x - p.x, c.y - p.y);
+        if (d < minDist) minDist = d;
+      }
+      if (minDist >= 10) {
+        best = c;
+        break;
+      }
+      if (minDist > bestMinDist) {
+        bestMinDist = minDist;
+        best = c;
+      }
+    }
+    placedLabels.push(best);
+    return best;
+  }
 
   const cancel = () => {
     cancelled = true;
@@ -601,19 +654,22 @@ function animateStrokesIntoGroup(group, paths, { autoClearAfter = false } = {}) 
         p.style.strokeDashoffset = '0';
       }
 
-      // Show starting dot & stroke order number (1, 2, 3...) at stroke start
+      // Show starting dot & collision-free stroke order number (1, 2, 3...) at stroke start
       if (pts.length) {
         const startPt = pts[0];
         const dot = document.createElementNS(SVG_NS, 'circle');
         dot.setAttribute('cx', startPt.x.toFixed(2));
         dot.setAttribute('cy', startPt.y.toFixed(2));
-        dot.setAttribute('r', '2.4');
+        dot.setAttribute('r', '2.2');
         dot.setAttribute('class', 'stroke-start-dot');
         group.appendChild(dot);
 
+        const pos = pickLabelPosition(pts);
         const num = document.createElementNS(SVG_NS, 'text');
-        num.setAttribute('x', Math.min(102, Math.max(6, startPt.x + 4.5)).toFixed(1));
-        num.setAttribute('y', Math.min(104, Math.max(9, startPt.y - 3.5)).toFixed(1));
+        num.setAttribute('x', pos.x.toFixed(1));
+        num.setAttribute('y', pos.y.toFixed(1));
+        num.setAttribute('text-anchor', 'middle');
+        num.setAttribute('dominant-baseline', 'central');
         num.setAttribute('class', 'stroke-order-num');
         num.textContent = String(idx + 1);
         group.appendChild(num);
