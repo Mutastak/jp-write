@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:09:08.806Z",
+  "updated_at": "2026-12-07T00:10:19.013Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -122,6 +122,17 @@
       "last_mistakes": 0,
       "total_reviews": 1,
       "updated_at": "2026-12-07T00:09:05.618Z"
+    },
+    "私": {
+      "stage": "learning",
+      "reps": 0,
+      "interval": 1,
+      "ease": 2.3,
+      "due": "2026-12-08T00:10:15.349Z",
+      "lapses": 1,
+      "last_mistakes": 4,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:10:15.349Z"
     }
   }
 }
