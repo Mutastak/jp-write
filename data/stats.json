@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:18:13.941Z",
+  "updated_at": "2026-12-07T00:24:36.120Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -47,48 +47,48 @@
       "updated_at": "2026-12-07T00:17:18.658Z"
     },
     "お": {
-      "stage": "learning",
-      "reps": 1,
-      "interval": 1,
-      "ease": 2.6,
-      "due": "2026-12-08T00:04:23.152Z",
+      "stage": "review",
+      "reps": 2,
+      "interval": 3,
+      "ease": 2.7,
+      "due": "2026-12-10T00:24:15.501Z",
       "lapses": 0,
       "last_mistakes": 0,
-      "total_reviews": 1,
-      "updated_at": "2026-12-07T00:04:23.152Z"
+      "total_reviews": 2,
+      "updated_at": "2026-12-07T00:24:15.501Z"
     },
     "か": {
-      "stage": "learning",
-      "reps": 1,
-      "interval": 1,
-      "ease": 2.6,
-      "due": "2026-12-08T00:04:37.803Z",
+      "stage": "review",
+      "reps": 2,
+      "interval": 3,
+      "ease": 2.7,
+      "due": "2026-12-10T00:24:20.723Z",
       "lapses": 0,
       "last_mistakes": 0,
-      "total_reviews": 1,
-      "updated_at": "2026-12-07T00:04:37.803Z"
+      "total_reviews": 2,
+      "updated_at": "2026-12-07T00:24:20.723Z"
     },
     "き": {
-      "stage": "learning",
-      "reps": 1,
-      "interval": 1,
-      "ease": 2.6,
-      "due": "2026-12-08T00:04:52.010Z",
+      "stage": "review",
+      "reps": 2,
+      "interval": 3,
+      "ease": 2.7,
+      "due": "2026-12-10T00:24:27.427Z",
       "lapses": 0,
       "last_mistakes": 0,
-      "total_reviews": 1,
-      "updated_at": "2026-12-07T00:04:52.010Z"
+      "total_reviews": 2,
+      "updated_at": "2026-12-07T00:24:27.427Z"
     },
     "く": {
-      "stage": "learning",
-      "reps": 1,
+      "stage": "review",
+      "reps": 2,
       "interval": 1,
-      "ease": 2.6,
-      "due": "2026-12-08T00:04:59.359Z",
+      "ease": 2.46,
+      "due": "2026-12-08T00:24:34.521Z",
       "lapses": 0,
-      "last_mistakes": 0,
-      "total_reviews": 1,
-      "updated_at": "2026-12-07T00:04:59.359Z"
+      "last_mistakes": 2,
+      "total_reviews": 2,
+      "updated_at": "2026-12-07T00:24:34.521Z"
     },
     "ア": {
       "stage": "review",
