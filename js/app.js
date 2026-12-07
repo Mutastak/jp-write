@@ -21,7 +21,7 @@ import {
 import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.5';
+const APP_VERSION = 'v1.6';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -537,48 +537,108 @@ function cancelStrokeAnimation() {
   clearSvgGroup(els.svgAnimation);
 }
 
-function playStrokeOrderAnimation(paths) {
-  cancelStrokeAnimation();
-  if (!paths || !paths.length) return;
+function animateStrokesIntoGroup(group, paths, { autoClearAfter = false } = {}) {
+  clearSvgGroup(group);
+  if (!paths || !paths.length) return () => {};
 
   let cancelled = false;
   const timers = [];
+  const activeAnims = [];
 
-  appState.strokeAnimCancel = () => {
+  const cancel = () => {
     cancelled = true;
     timers.forEach((t) => clearTimeout(t));
+    activeAnims.forEach((a) => {
+      try {
+        a.cancel();
+      } catch {
+        // ignore
+      }
+    });
+    clearSvgGroup(group);
   };
 
-  let delay = 80;
+  let delay = 90;
   paths.forEach((d, idx) => {
+    // Estimate stroke length ahead of time so each stroke finishes before the next starts
+    const pts = sampleSvgPath(d, 12);
+    let estLen = 40;
+    if (pts.length >= 2) {
+      estLen = 0;
+      for (let i = 1; i < pts.length; i++) {
+        estLen += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      }
+    }
+    const duration = Math.max(300, Math.min(680, Math.round(estLen * 7.5)));
+
     const t = setTimeout(() => {
       if (cancelled) return;
+
+      // Draw animated stroke path from start -> end using Web Animations API (never batched/skipped)
       const p = createSvgPath(d, 'stroke-anim-path');
-      els.svgAnimation.appendChild(p);
-      let len = 100;
+      group.appendChild(p);
+
+      let len = estLen;
       try {
-        len = p.getTotalLength() || 100;
+        len = p.getTotalLength() || estLen;
       } catch {
-        len = 100;
+        len = estLen;
       }
-      const duration = Math.max(240, Math.min(560, len * 4.5));
+
       p.style.strokeDasharray = `${len}`;
       p.style.strokeDashoffset = `${len}`;
-      p.style.transition = `stroke-dashoffset ${duration}ms ease-in-out`;
-      requestAnimationFrame(() => {
-        if (!cancelled) p.style.strokeDashoffset = '0';
-      });
 
-      // After last stroke finishes, softly clear animation layer in recall/review modes
-      if (idx === paths.length - 1 && appState.cardStep !== 'intro') {
+      if (typeof p.animate === 'function') {
+        const anim = p.animate(
+          [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+          { duration, easing: 'ease-in-out', fill: 'forwards' }
+        );
+        activeAnims.push(anim);
+      } else {
+        // Fallback with forced reflow
+        p.getBoundingClientRect();
+        p.style.transition = `stroke-dashoffset ${duration}ms ease-in-out`;
+        p.style.strokeDashoffset = '0';
+      }
+
+      // Show starting dot & stroke order number (1, 2, 3...) at stroke start
+      if (pts.length) {
+        const startPt = pts[0];
+        const dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('cx', startPt.x.toFixed(2));
+        dot.setAttribute('cy', startPt.y.toFixed(2));
+        dot.setAttribute('r', '2.4');
+        dot.setAttribute('class', 'stroke-start-dot');
+        group.appendChild(dot);
+
+        const num = document.createElementNS(SVG_NS, 'text');
+        num.setAttribute('x', Math.min(102, Math.max(6, startPt.x + 4.5)).toFixed(1));
+        num.setAttribute('y', Math.min(104, Math.max(9, startPt.y - 3.5)).toFixed(1));
+        num.setAttribute('class', 'stroke-order-num');
+        num.textContent = String(idx + 1);
+        group.appendChild(num);
+      }
+
+      if (autoClearAfter && idx === paths.length - 1) {
         const endT = setTimeout(() => {
-          if (!cancelled) clearSvgGroup(els.svgAnimation);
-        }, duration + 650);
+          if (!cancelled) clearSvgGroup(group);
+        }, duration + 900);
         timers.push(endT);
       }
     }, delay);
+
     timers.push(t);
-    delay += 460;
+    delay += duration + 130;
+  });
+
+  return cancel;
+}
+
+function playStrokeOrderAnimation(paths) {
+  cancelStrokeAnimation();
+  if (!paths || !paths.length) return;
+  appState.strokeAnimCancel = animateStrokesIntoGroup(els.svgAnimation, paths, {
+    autoClearAfter: appState.cardStep !== 'intro',
   });
 }
 
@@ -1146,36 +1206,8 @@ function cancelDetailAnimation() {
 function playDetailAnimation(paths) {
   cancelDetailAnimation();
   if (!paths || !paths.length) return;
-
-  let cancelled = false;
-  const timers = [];
-  appState.detailAnimCancel = () => {
-    cancelled = true;
-    timers.forEach((t) => clearTimeout(t));
-  };
-
-  let delay = 80;
-  paths.forEach((d) => {
-    const t = setTimeout(() => {
-      if (cancelled) return;
-      const p = createSvgPath(d, 'stroke-anim-path');
-      els.svgDetailAnim.appendChild(p);
-      let len = 100;
-      try {
-        len = p.getTotalLength() || 100;
-      } catch {
-        len = 100;
-      }
-      const duration = Math.max(240, Math.min(540, len * 4.5));
-      p.style.strokeDasharray = `${len}`;
-      p.style.strokeDashoffset = `${len}`;
-      p.style.transition = `stroke-dashoffset ${duration}ms ease-in-out`;
-      requestAnimationFrame(() => {
-        if (!cancelled) p.style.strokeDashoffset = '0';
-      });
-    }, delay);
-    timers.push(t);
-    delay += 430;
+  appState.detailAnimCancel = animateStrokesIntoGroup(els.svgDetailAnim, paths, {
+    autoClearAfter: false,
   });
 }
 

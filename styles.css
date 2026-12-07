@@ -1305,12 +1305,19 @@ input:focus-visible {
 }
 
 
-/* ==================== Library & Character Detail (v1.5) ==================== */
+/* ==================== Library & Character Detail (v1.5–1.6) ==================== */
 
-.mode-card--library {
-  grid-column: 1 / -1;
-  border-style: dashed;
-  border-color: var(--border);
+.stroke-order-num {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  fill: var(--amber-soft);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  user-select: none;
+  pointer-events: none;
 }
 
 .library-header-text {
