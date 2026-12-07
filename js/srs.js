@@ -175,7 +175,12 @@ export function gradeCard(
 
 function isCardWeak(card) {
   if (!card || card.stage === 'new') return false;
-  return card.lapses > 0 || card.last_mistakes >= 2 || card.ease < 2.1;
+  return (
+    card.stage === 'learning' ||
+    card.reps === 0 ||
+    card.last_mistakes >= 2 ||
+    (card.lapses > 0 && card.last_mistakes > 0)
+  );
 }
 
 function isCardDue(card, nowMs) {
@@ -245,17 +250,8 @@ export function buildQueue(deck, stats, mode, limit = 20, now = new Date()) {
       .filter((x) => !x.isDue && x.isWeak)
       .sort((a, b) => b._weakness - a._weakness);
 
-    const learning = all
-      .filter((x) => !x.isDue && !x.isWeak && x.cardState.stage === 'learning')
-      .sort((a, b) => toTimestamp(a.cardState.due) - toTimestamp(b.cardState.due));
-
-    const prioritized = [...dueWeak, ...dueRegular, ...weakNotDue, ...learning];
-
-    // If the user has nothing due/weak/learning yet, seed with new cards (kanji first, then hiragana)
-    if (prioritized.length === 0) {
-      const fresh = all.filter((x) => x.cardState.stage === 'new');
-      prioritized.push(...fresh);
-    }
+    // Pure SRS queue: only due or weak cards (never pulls unrelated unlearned/non-weak cards)
+    const prioritized = [...dueWeak, ...dueRegular, ...weakNotDue];
 
     return prioritized.slice(0, maxItems).map(({ _order, _weakness, ...clean }) => clean);
   }

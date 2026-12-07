@@ -21,6 +21,7 @@ import {
 import { playCharAudio, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
+const APP_VERSION = 'v1.3';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -585,7 +586,11 @@ function startSession(mode) {
   queue = queue.filter((item) => Array.isArray(appState.strokes[item.char]) && appState.strokes[item.char].length > 0);
 
   if (!queue.length) {
-    showToast('Немає карток для цього режиму');
+    showToast(
+      mode === 'weak_due'
+        ? 'На сьогодні все повторено! Обери колоду нижче для нових знаків 🎉'
+        : 'Немає карток для цього режиму'
+    );
     return;
   }
 
@@ -898,7 +903,7 @@ function refreshHomeStats() {
   } else if (counts.all.weak > 0) {
     els.badgeWeakDue.textContent = `${counts.all.weak} слабких`;
   } else {
-    els.badgeWeakDue.textContent = 'Готово до старту';
+    els.badgeWeakDue.textContent = 'Усе повторено ✓';
   }
 
   els.badgeKanji.textContent = `${counts.kanji.learned} / ${counts.kanji.total}`;
@@ -922,7 +927,7 @@ function refreshHomeStats() {
   const updated = appState.deck.updated_at
     ? new Date(appState.deck.updated_at).toLocaleDateString('uk-UA')
     : '';
-  els.deckMetaText.textContent = `У колоді: ${counts.all.total} знаків${updated ? ` · оновлено ${updated}` : ''}`;
+  els.deckMetaText.textContent = `У колоді: ${counts.all.total} знаків${updated ? ` · оновлено ${updated}` : ''} · ${APP_VERSION}`;
 }
 
 function updateSyncPill(status, label) {
