@@ -18,10 +18,10 @@ import {
   saveSyncConfig,
   syncWithGitHub,
 } from './github-sync.js';
-import { playCharAudio, stopAudio } from './audio.js';
+import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.3';
+const APP_VERSION = 'v1.4';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -1246,6 +1246,7 @@ async function init() {
     }
     appState.deck = await deckRes.json();
     appState.strokes = await strokesRes.json();
+    setAudioCacheVersion(`${APP_VERSION}-${appState.deck.updated_at || ''}`);
 
     // Seed from static data/stats.json if it has cards
     try {

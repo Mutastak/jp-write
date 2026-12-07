@@ -5,6 +5,22 @@
  */
 
 let currentAudio = null;
+let audioCacheVersion = '';
+
+/**
+ * Set a cache-busting version tag appended to relative MP3 URLs (`?v=...`).
+ * Ensures updated audio files load synchronously with app/deck updates.
+ * @param {string} version
+ */
+export function setAudioCacheVersion(version) {
+  audioCacheVersion = version ? String(version).trim() : '';
+}
+
+function withCacheVersion(url) {
+  if (!url || !audioCacheVersion) return url;
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}v=${encodeURIComponent(audioCacheVersion)}`;
+}
 
 /**
  * Stop any currently playing MP3 or TTS utterance.
@@ -137,7 +153,7 @@ export async function playCharAudio(item) {
   }
 
   if (item.audio) {
-    const played = await playAudioUrl(item.audio);
+    const played = await playAudioUrl(withCacheVersion(item.audio));
     if (played) return true;
   }
 

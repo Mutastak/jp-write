@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'jp-write-shell-v4';
-const DATA_CACHE = 'jp-write-data-v4';
+const SHELL_CACHE = 'jp-write-shell-v5';
+const DATA_CACHE = 'jp-write-data-v5';
 
 const SHELL_ASSETS = [
   './',
