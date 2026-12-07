@@ -6,6 +6,7 @@
 
 const STORAGE_KEY = 'jp_write_stats_v1';
 const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAY_ROLLOVER_HOUR = 5;
 const MIN_EASE = 1.3;
 const DEFAULT_EASE = 2.5;
 
@@ -22,6 +23,46 @@ function toTimestamp(iso) {
   if (!iso) return 0;
   const ms = Date.parse(iso);
   return Number.isNaN(ms) ? 0 : ms;
+}
+
+/**
+ * Return the timestamp (ms) of the 05:00 local-time start of the study day
+ * containing `dateInput`. Times between 00:00 and 04:59 belong to the previous
+ * calendar day's study day.
+ *
+ * @param {Date|string|number} [dateInput]
+ * @returns {number}
+ */
+export function getStudyDayStartMs(dateInput = new Date()) {
+  const d = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date(dateInput);
+  const safe = Number.isNaN(d.getTime()) ? new Date() : d;
+  const start = new Date(
+    safe.getFullYear(),
+    safe.getMonth(),
+    safe.getDate(),
+    DAY_ROLLOVER_HOUR,
+    0,
+    0,
+    0
+  );
+  if (safe.getHours() < DAY_ROLLOVER_HOUR) {
+    start.setDate(start.getDate() - 1);
+  }
+  return start.getTime();
+}
+
+/**
+ * Return the integer difference in study days between `dueDate` and `now`.
+ * <= 0 means due today (or overdue), 1 means tomorrow, etc.
+ *
+ * @param {Date|string|number} dueDate
+ * @param {Date|string|number} [now]
+ * @returns {number}
+ */
+export function getStudyDayDiff(dueDate, now = new Date()) {
+  const dueStart = getStudyDayStartMs(dueDate);
+  const nowStart = getStudyDayStartMs(now);
+  return Math.round((dueStart - nowStart) / DAY_MS);
 }
 
 /**
@@ -158,7 +199,9 @@ export function gradeCard(
     }
   }
 
-  const due = new Date(nowMs + interval * DAY_MS).toISOString();
+  const dueDate = new Date(getStudyDayStartMs(nowMs));
+  dueDate.setDate(dueDate.getDate() + Math.max(1, Math.round(interval)));
+  const due = dueDate.toISOString();
 
   return {
     stage,
@@ -183,14 +226,17 @@ function isCardWeak(card) {
   );
 }
 
-function isCardDue(card, nowMs) {
-  if (!card || card.stage === 'new') return false;
-  return toTimestamp(card.due) <= nowMs;
+export function isCardDue(card, now = Date.now()) {
+  if (!card || card.stage === 'new' || !card.due) return false;
+  const dueMs = toTimestamp(card.due);
+  if (!dueMs) return false;
+  return getStudyDayStartMs(dueMs) <= getStudyDayStartMs(now);
 }
 
 function weaknessScore(card, nowMs) {
   if (!card) return 0;
-  const overdueDays = Math.max(0, (nowMs - toTimestamp(card.due)) / DAY_MS);
+  const dueMs = toTimestamp(card.due);
+  const overdueDays = dueMs ? Math.max(0, -getStudyDayDiff(dueMs, nowMs)) : 0;
   return (
     card.lapses * 20 +
     card.last_mistakes * 8 +

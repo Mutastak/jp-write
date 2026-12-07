@@ -6,7 +6,10 @@ import {
 import {
   buildQueue,
   getDeckCounts,
+  getStudyDayDiff,
+  getStudyDayStartMs,
   gradeCard,
+  isCardDue,
   loadLocalStats,
   mergeStats,
   saveLocalStats,
@@ -21,7 +24,7 @@ import {
 import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.8';
+const APP_VERSION = 'v1.9';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {
@@ -1160,9 +1163,7 @@ function getCardStatusInfo(cardState) {
   if (!cardState || cardState.stage === 'new') {
     return { key: 'new', label: 'Новий', dotClass: 'status-dot--new', pillClass: '' };
   }
-  const nowMs = Date.now();
-  const dueMs = Date.parse(cardState.due || '') || 0;
-  const isDue = dueMs > 0 && dueMs <= nowMs;
+  const isDue = isCardDue(cardState, Date.now());
   const isWeak =
     cardState.stage === 'learning' ||
     cardState.reps === 0 ||
@@ -1184,8 +1185,8 @@ function formatDueRelative(cardState) {
   }
   const dueMs = Date.parse(cardState.due);
   if (Number.isNaN(dueMs)) return '—';
-  const diffDays = Math.ceil((dueMs - Date.now()) / (24 * 60 * 60 * 1000));
-  const dateStr = new Date(dueMs).toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
+  const diffDays = getStudyDayDiff(dueMs, Date.now());
+  const dateStr = new Date(getStudyDayStartMs(dueMs)).toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
   if (diffDays <= 0) return `Сьогодні (${dateStr})`;
   if (diffDays === 1) return `Завтра (${dateStr})`;
   return `Через ${diffDays} дн. (${dateStr})`;
