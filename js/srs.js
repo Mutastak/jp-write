@@ -132,15 +132,15 @@ export function gradeCard(
     ease = Math.max(MIN_EASE, Math.round(rawEase * 100) / 100);
 
     if (stage === 'new') {
-      // Trace/initial pass -> moves into learning (recall step next)
-      stage = 'learning';
+      // Completed intro -> trace -> recall cleanly: graduate to review (due tomorrow)
+      stage = 'review';
       reps = 1;
       interval = 1;
     } else if (stage === 'learning') {
-      // Recall pass -> graduates to review
+      // Recovered from a lapse -> return to review
       stage = 'review';
-      reps = Math.max(2, prev.reps + 1);
-      interval = quality === 5 ? 6 : 3;
+      reps = Math.max(1, prev.reps + 1);
+      interval = quality === 5 ? 3 : 1;
     } else {
       // Already in review
       reps = prev.reps + 1;
