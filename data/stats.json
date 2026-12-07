@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T00:03:27.790Z",
+  "updated_at": "2026-12-07T00:05:05.811Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -12,6 +12,83 @@
       "last_mistakes": 0,
       "total_reviews": 2,
       "updated_at": "2026-12-06T23:48:54.717Z"
+    },
+    "い": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:03:47.089Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:03:47.089Z"
+    },
+    "う": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:03:57.834Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:03:57.834Z"
+    },
+    "え": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:04:10.761Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:04:10.761Z"
+    },
+    "お": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:04:23.152Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:04:23.152Z"
+    },
+    "か": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:04:37.803Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:04:37.803Z"
+    },
+    "き": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:04:52.010Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:04:52.010Z"
+    },
+    "く": {
+      "stage": "learning",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-08T00:04:59.359Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-07T00:04:59.359Z"
     }
   }
 }
