@@ -21,7 +21,7 @@ import {
 import { playCharAudio, setAudioCacheVersion, stopAudio } from './audio.js';
 
 const SETTINGS_KEY = 'jp_write_settings_v1';
-const APP_VERSION = 'v1.7';
+const APP_VERSION = 'v1.8';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const REASON_MESSAGES = {

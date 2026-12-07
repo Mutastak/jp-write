@@ -275,7 +275,10 @@ export function buildQueue(deck, stats, mode, limit = 20, now = new Date()) {
     .filter((x) => !x.isDue && x.cardState.stage === 'review')
     .sort((a, b) => toTimestamp(a.cardState.due) - toTimestamp(b.cardState.due));
 
-  return [...due, ...learning, ...fresh, ...futureReview]
+  const active = [...due, ...learning, ...fresh];
+  const selected = active.length > 0 ? active : futureReview;
+
+  return selected
     .slice(0, maxItems)
     .map(({ _order, _weakness, ...clean }) => clean);
 }
