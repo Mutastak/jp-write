@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'jp-write-shell-v1';
-const DATA_CACHE = 'jp-write-data-v1';
+const SHELL_CACHE = 'jp-write-shell-v2';
+const DATA_CACHE = 'jp-write-data-v2';
 
 const SHELL_ASSETS = [
   './',
@@ -85,13 +85,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static app shell assets
+  // Network-first with cache fallback for static app shell assets so updates arrive immediately
   event.respondWith(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
-      const cached = await cache.match(request);
-      if (cached) return cached;
-
       try {
         const networkResponse = await fetch(request);
         if (networkResponse && networkResponse.ok) {
@@ -99,6 +96,8 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       } catch {
+        const cached = await cache.match(request);
+        if (cached) return cached;
         // Fallback to index.html for navigation requests
         if (request.mode === 'navigate') {
           const fallback = await cache.match('./index.html');

@@ -366,6 +366,14 @@ function handlePointerMove(event) {
   drawPolyline(appState.rawPoints, '#e2e8f0', 0.95, strokeWidth);
 }
 
+function handlePointerCancel(event) {
+  if (!appState.isDrawing || event.pointerId !== appState.activePointerId) return;
+  appState.isDrawing = false;
+  appState.activePointerId = null;
+  appState.rawPoints = [];
+  clearCanvas();
+}
+
 function handlePointerUp(event) {
   if (!appState.isDrawing || event.pointerId !== appState.activePointerId) return;
   appState.isDrawing = false;
@@ -939,7 +947,8 @@ async function runGitHubSync(silent = false) {
   try {
     const res = await syncWithGitHub(appState.stats, cfg);
     if (res.ok && res.stats) {
-      appState.stats = saveLocalStats(res.stats);
+      // Re-merge with latest in-memory stats in case the user completed a card while sync was in flight
+      appState.stats = saveLocalStats(mergeStats(appState.stats, res.stats));
       refreshHomeStats();
       updateSyncPill('synced', 'Синхронізовано');
       if (!silent) showToast('Прогрес синхронізовано з GitHub');
@@ -1038,6 +1047,9 @@ function bindEvents() {
     clearTimeout(appState.autoAdvanceTimer);
     refreshHomeStats();
     switchView('home');
+    if (appState.sessionCompleted > 0 && isSyncConfigured(loadSyncConfig())) {
+      runGitHubSync(true);
+    }
   });
 
   // Prompt audio & reading toggle
@@ -1118,7 +1130,7 @@ function bindEvents() {
   els.drawCanvas.addEventListener('pointerdown', handlePointerDown);
   els.drawCanvas.addEventListener('pointermove', handlePointerMove);
   els.drawCanvas.addEventListener('pointerup', handlePointerUp);
-  els.drawCanvas.addEventListener('pointercancel', handlePointerUp);
+  els.drawCanvas.addEventListener('pointercancel', handlePointerCancel);
 
   // Summary actions
   els.btnSummaryHome.addEventListener('click', () => {

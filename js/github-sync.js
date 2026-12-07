@@ -183,6 +183,26 @@ export async function syncWithGitHub(localStats, configOverride) {
     }
 
     const merged = mergeStats(localStats, remoteStats);
+
+    // Skip redundant PUT commit when remote already exists and card data is identical
+    const canonicalCards = (obj) => {
+      const cards = (obj && obj.cards) || {};
+      const sorted = {};
+      for (const key of Object.keys(cards).sort()) {
+        sorted[key] = cards[key];
+      }
+      return JSON.stringify(sorted);
+    };
+
+    if (remoteSha && remoteStats && canonicalCards(merged) === canonicalCards(remoteStats)) {
+      saveLocalStats(merged);
+      return {
+        ok: true,
+        stats: merged,
+        message: 'Вже синхронізовано з GitHub',
+      };
+    }
+
     merged.updated_at = new Date().toISOString();
 
     const jsonString = `${JSON.stringify(merged, null, 2)}\n`;

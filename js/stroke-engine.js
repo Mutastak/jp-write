@@ -487,13 +487,17 @@ export function evaluateStroke(userPoints, refPathD, strictness = 'normal') {
   const refReversed = [...refPts].reverse();
   const rmseReversed = computeRmse(userPts, refReversed);
 
-  // For non-closed strokes (chord >= 8 in 109x109), overall start->end direction is strongly informative
+  // For non-closed strokes (chord >= 8 in 109x109), overall start->end direction is strongly informative.
+  // For looped strokes (like の, め, ぬ), allow slightly more speed variation along the curve while still rejecting reversed loops.
   const isOpenStroke = rChord >= 8 && rChord >= refLen * 0.25;
+  const effectiveMinSegCos = isOpenStroke
+    ? cfg.minSegCos
+    : Math.max(0.25, cfg.minSegCos - 0.15);
 
   if (
-    segCos < cfg.minSegCos ||
+    segCos < effectiveMinSegCos ||
     (isOpenStroke && overallCos < cfg.minOverallCos) ||
-    (rmseReversed < rmseForward * 0.85 && segCos < 0.35)
+    (rmseReversed < rmseForward * 0.85 && segCos < 0.45)
   ) {
     const dirScore = Math.max(0, Math.round(((segCos + 1) / 2) * 45));
     return { accepted: false, score: dirScore, reason: 'direction' };
