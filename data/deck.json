@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T18:24:24Z",
+  "updated_at": "2026-12-09T21:46:08Z",
   "hiragana": [
     {
       "char": "あ",
@@ -277,6 +277,156 @@
       "reading_ua": "н",
       "group": "わ",
       "audio": "data/audio/kana_3093.mp3"
+    },
+    {
+      "char": "が",
+      "reading_ua": "ґа",
+      "group": "が",
+      "audio": "data/audio/kana_304c.mp3"
+    },
+    {
+      "char": "ぎ",
+      "reading_ua": "ґі",
+      "group": "が",
+      "audio": "data/audio/kana_304e.mp3"
+    },
+    {
+      "char": "ぐ",
+      "reading_ua": "ґу",
+      "group": "が",
+      "audio": "data/audio/kana_3050.mp3"
+    },
+    {
+      "char": "げ",
+      "reading_ua": "ґе",
+      "group": "が",
+      "audio": "data/audio/kana_3052.mp3"
+    },
+    {
+      "char": "ご",
+      "reading_ua": "ґо",
+      "group": "が",
+      "audio": "data/audio/kana_3054.mp3"
+    },
+    {
+      "char": "ざ",
+      "reading_ua": "дза",
+      "group": "ざ",
+      "audio": "data/audio/kana_3056.mp3"
+    },
+    {
+      "char": "じ",
+      "reading_ua": "джі",
+      "group": "ざ",
+      "audio": "data/audio/kana_3058.mp3"
+    },
+    {
+      "char": "ず",
+      "reading_ua": "дзу",
+      "group": "ざ",
+      "audio": "data/audio/kana_305a.mp3"
+    },
+    {
+      "char": "ぜ",
+      "reading_ua": "дзе",
+      "group": "ざ",
+      "audio": "data/audio/kana_305c.mp3"
+    },
+    {
+      "char": "ぞ",
+      "reading_ua": "дзо",
+      "group": "ざ",
+      "audio": "data/audio/kana_305e.mp3"
+    },
+    {
+      "char": "だ",
+      "reading_ua": "да",
+      "group": "だ",
+      "audio": "data/audio/kana_3060.mp3"
+    },
+    {
+      "char": "ぢ",
+      "reading_ua": "джі (ぢ)",
+      "group": "だ",
+      "audio": "data/audio/kana_3062.mp3"
+    },
+    {
+      "char": "づ",
+      "reading_ua": "дзу (づ)",
+      "group": "だ",
+      "audio": "data/audio/kana_3065.mp3"
+    },
+    {
+      "char": "で",
+      "reading_ua": "де",
+      "group": "だ",
+      "audio": "data/audio/kana_3067.mp3"
+    },
+    {
+      "char": "ど",
+      "reading_ua": "до",
+      "group": "だ",
+      "audio": "data/audio/kana_3069.mp3"
+    },
+    {
+      "char": "ば",
+      "reading_ua": "ба",
+      "group": "ば",
+      "audio": "data/audio/kana_3070.mp3"
+    },
+    {
+      "char": "び",
+      "reading_ua": "бі",
+      "group": "ば",
+      "audio": "data/audio/kana_3073.mp3"
+    },
+    {
+      "char": "ぶ",
+      "reading_ua": "бу",
+      "group": "ば",
+      "audio": "data/audio/kana_3076.mp3"
+    },
+    {
+      "char": "べ",
+      "reading_ua": "бе",
+      "group": "ば",
+      "audio": "data/audio/kana_3079.mp3"
+    },
+    {
+      "char": "ぼ",
+      "reading_ua": "бо",
+      "group": "ば",
+      "audio": "data/audio/kana_307c.mp3"
+    },
+    {
+      "char": "ぱ",
+      "reading_ua": "па",
+      "group": "ぱ",
+      "audio": "data/audio/kana_3071.mp3"
+    },
+    {
+      "char": "ぴ",
+      "reading_ua": "пі",
+      "group": "ぱ",
+      "audio": "data/audio/kana_3074.mp3"
+    },
+    {
+      "char": "ぷ",
+      "reading_ua": "пу",
+      "group": "ぱ",
+      "audio": "data/audio/kana_3077.mp3"
+    },
+    {
+      "char": "ぺ",
+      "reading_ua": "пе",
+      "group": "ぱ",
+      "audio": "data/audio/kana_307a.mp3"
+    },
+    {
+      "char": "ぽ",
+      "reading_ua": "по",
+      "group": "ぱ",
+      "audio": "data/audio/kana_307d.mp3"
     }
   ],
   "katakana": [
@@ -555,6 +705,156 @@
       "reading_ua": "н",
       "group": "ワ",
       "audio": "data/audio/kana_3093.mp3"
+    },
+    {
+      "char": "ガ",
+      "reading_ua": "ґа",
+      "group": "ガ",
+      "audio": "data/audio/kana_304c.mp3"
+    },
+    {
+      "char": "ギ",
+      "reading_ua": "ґі",
+      "group": "ガ",
+      "audio": "data/audio/kana_304e.mp3"
+    },
+    {
+      "char": "グ",
+      "reading_ua": "ґу",
+      "group": "ガ",
+      "audio": "data/audio/kana_3050.mp3"
+    },
+    {
+      "char": "ゲ",
+      "reading_ua": "ґе",
+      "group": "ガ",
+      "audio": "data/audio/kana_3052.mp3"
+    },
+    {
+      "char": "ゴ",
+      "reading_ua": "ґо",
+      "group": "ガ",
+      "audio": "data/audio/kana_3054.mp3"
+    },
+    {
+      "char": "ザ",
+      "reading_ua": "дза",
+      "group": "ザ",
+      "audio": "data/audio/kana_3056.mp3"
+    },
+    {
+      "char": "ジ",
+      "reading_ua": "джі",
+      "group": "ザ",
+      "audio": "data/audio/kana_3058.mp3"
+    },
+    {
+      "char": "ズ",
+      "reading_ua": "дзу",
+      "group": "ザ",
+      "audio": "data/audio/kana_305a.mp3"
+    },
+    {
+      "char": "ゼ",
+      "reading_ua": "дзе",
+      "group": "ザ",
+      "audio": "data/audio/kana_305c.mp3"
+    },
+    {
+      "char": "ゾ",
+      "reading_ua": "дзо",
+      "group": "ザ",
+      "audio": "data/audio/kana_305e.mp3"
+    },
+    {
+      "char": "ダ",
+      "reading_ua": "да",
+      "group": "ダ",
+      "audio": "data/audio/kana_3060.mp3"
+    },
+    {
+      "char": "ヂ",
+      "reading_ua": "джі (ヂ)",
+      "group": "ダ",
+      "audio": "data/audio/kana_3062.mp3"
+    },
+    {
+      "char": "ヅ",
+      "reading_ua": "дзу (ヅ)",
+      "group": "ダ",
+      "audio": "data/audio/kana_3065.mp3"
+    },
+    {
+      "char": "デ",
+      "reading_ua": "де",
+      "group": "ダ",
+      "audio": "data/audio/kana_3067.mp3"
+    },
+    {
+      "char": "ド",
+      "reading_ua": "до",
+      "group": "ダ",
+      "audio": "data/audio/kana_3069.mp3"
+    },
+    {
+      "char": "バ",
+      "reading_ua": "ба",
+      "group": "バ",
+      "audio": "data/audio/kana_3070.mp3"
+    },
+    {
+      "char": "ビ",
+      "reading_ua": "бі",
+      "group": "バ",
+      "audio": "data/audio/kana_3073.mp3"
+    },
+    {
+      "char": "ブ",
+      "reading_ua": "бу",
+      "group": "バ",
+      "audio": "data/audio/kana_3076.mp3"
+    },
+    {
+      "char": "ベ",
+      "reading_ua": "бе",
+      "group": "バ",
+      "audio": "data/audio/kana_3079.mp3"
+    },
+    {
+      "char": "ボ",
+      "reading_ua": "бо",
+      "group": "バ",
+      "audio": "data/audio/kana_307c.mp3"
+    },
+    {
+      "char": "パ",
+      "reading_ua": "па",
+      "group": "パ",
+      "audio": "data/audio/kana_3071.mp3"
+    },
+    {
+      "char": "ピ",
+      "reading_ua": "пі",
+      "group": "パ",
+      "audio": "data/audio/kana_3074.mp3"
+    },
+    {
+      "char": "プ",
+      "reading_ua": "пу",
+      "group": "パ",
+      "audio": "data/audio/kana_3077.mp3"
+    },
+    {
+      "char": "ペ",
+      "reading_ua": "пе",
+      "group": "パ",
+      "audio": "data/audio/kana_307a.mp3"
+    },
+    {
+      "char": "ポ",
+      "reading_ua": "по",
+      "group": "パ",
+      "audio": "data/audio/kana_307d.mp3"
     }
   ],
   "kanji": [
@@ -647,6 +947,33 @@
       "example_ua": "Мені подобається чай.",
       "mnemonic_ua": "Зверху ключ «трава» (艹), знизу дерево/листя — чайне листя.",
       "audio": "data/audio/kanji_8336.mp3"
+    },
+    {
+      "char": "食",
+      "reading_kana": "たべる",
+      "meaning_ua": "їсти, їжа",
+      "example_jp": "私は日本のラーメンを食べます。",
+      "example_ua": "Я їм японський рамен.",
+      "mnemonic_ua": "Дах (人) над тарілкою смачної їжі (良) — затишний обід.",
+      "audio": "data/audio/kanji_98df.mp3"
+    },
+    {
+      "char": "飲",
+      "reading_kana": "のむ",
+      "meaning_ua": "пити",
+      "example_jp": "お茶を飲みます。",
+      "example_ua": "Я п'ю чай.",
+      "mnemonic_ua": "Зліва ключ «їжа/напій» (飠), справа людина з відкритим ротом (欠) — робить ковток.",
+      "audio": "data/audio/kanji_98f2.mp3"
+    },
+    {
+      "char": "見",
+      "reading_kana": "みる",
+      "meaning_ua": "дивитися, бачити",
+      "example_jp": "私はアニメを見ます。",
+      "example_ua": "Я дивлюся аніме.",
+      "mnemonic_ua": "Велике око (目) на двох ніжках (儿) — ходить і все розглядає.",
+      "audio": "data/audio/kanji_898b.mp3"
     }
   ]
 }
