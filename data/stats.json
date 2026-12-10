@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T21:48:24.862Z",
+  "updated_at": "2026-12-10T21:50:38.492Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -1156,6 +1156,171 @@
       "last_mistakes": 0,
       "total_reviews": 1,
       "updated_at": "2026-12-10T21:47:39.126Z"
+    },
+    "が": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 2,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:48:39.034Z"
+    },
+    "ぎ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:48:49.215Z"
+    },
+    "ぐ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:48:56.860Z"
+    },
+    "げ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 2,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:07.651Z"
+    },
+    "ご": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:15.278Z"
+    },
+    "ざ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:24.937Z"
+    },
+    "じ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:31.632Z"
+    },
+    "ず": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:40.174Z"
+    },
+    "ぜ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:49.341Z"
+    },
+    "ぞ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:49:56.661Z"
+    },
+    "だ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:50:06.302Z"
+    },
+    "ぢ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:50:14.121Z"
+    },
+    "づ": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:50:21.456Z"
+    },
+    "で": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.6,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 0,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:50:28.242Z"
+    },
+    "ど": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-11T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 2,
+      "total_reviews": 1,
+      "updated_at": "2026-12-10T21:50:36.628Z"
     }
   }
 }
