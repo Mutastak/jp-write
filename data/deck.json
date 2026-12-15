@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T21:46:08Z",
+  "updated_at": "2026-12-15T11:54:23Z",
   "hiragana": [
     {
       "char": "あ",
@@ -974,6 +974,33 @@
       "example_ua": "Я дивлюся аніме.",
       "mnemonic_ua": "Велике око (目) на двох ніжках (儿) — ходить і все розглядає.",
       "audio": "data/audio/kanji_898b.mp3"
+    },
+    {
+      "char": "行",
+      "reading_kana": "いく",
+      "meaning_ua": "іти, їхати",
+      "example_jp": "日本に行きます。",
+      "example_ua": "Я їду до Японії.",
+      "mnemonic_ua": "Перехрестя доріг із кроками ліворуч — куди йдемо далі?",
+      "audio": "data/audio/kanji_884c.mp3"
+    },
+    {
+      "char": "来",
+      "reading_kana": "くる / きます",
+      "meaning_ua": "приходити, приїжджати",
+      "example_jp": "友達が来ます。",
+      "example_ua": "Прийде друг.",
+      "mnemonic_ua": "Колос пшениці, що схилився назустріч — хтось приходить у гості.",
+      "audio": "data/audio/kanji_6765.mp3"
+    },
+    {
+      "char": "読",
+      "reading_kana": "よむ",
+      "meaning_ua": "читати",
+      "example_jp": "私は日本の本を読みます。",
+      "example_ua": "Я читаю японську книгу.",
+      "mnemonic_ua": "Зліва ключ «слово» (言), справа «продавати» (売) — купувати й читати слова.",
+      "audio": "data/audio/kanji_8aad.mp3"
     }
   ]
 }
