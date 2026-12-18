@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T15:00:15.674Z",
+  "updated_at": "2026-12-18T19:15:01.375Z",
   "cards": {
     "あ": {
       "stage": "review",
@@ -1739,6 +1739,39 @@
       "last_mistakes": 0,
       "total_reviews": 1,
       "updated_at": "2026-12-18T15:00:13.399Z"
+    },
+    "駅": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.16,
+      "due": "2026-12-19T03:00:00.000Z",
+      "lapses": 1,
+      "last_mistakes": 2,
+      "total_reviews": 2,
+      "updated_at": "2026-12-18T19:14:19.787Z"
+    },
+    "店": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 2.36,
+      "due": "2026-12-19T03:00:00.000Z",
+      "lapses": 0,
+      "last_mistakes": 2,
+      "total_reviews": 1,
+      "updated_at": "2026-12-18T19:13:19.735Z"
+    },
+    "家": {
+      "stage": "review",
+      "reps": 1,
+      "interval": 1,
+      "ease": 1.96,
+      "due": "2026-12-19T03:00:00.000Z",
+      "lapses": 2,
+      "last_mistakes": 1,
+      "total_reviews": 3,
+      "updated_at": "2026-12-18T19:14:59.047Z"
     }
   }
 }
